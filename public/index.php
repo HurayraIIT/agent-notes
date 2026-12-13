@@ -347,6 +347,7 @@ if ($path === '/dashboard') {
         'title' => 'Dashboard',
         'user' => $user,
         'notes' => $notes,
+        'note_total' => count_notes((int) $user['id']), // the list above stops at 200; the heading must not
         'tokens' => $stmt->fetchAll(),
         'settings_error' => null,
         'settings_saved' => isset($_GET['saved']),
@@ -367,6 +368,7 @@ if ($path === '/settings' && $method === 'POST') {
         'title' => 'Dashboard',
         'user' => $user,
         'notes' => $notes,
+        'note_total' => count_notes((int) $user['id']), // the list above stops at 200; the heading must not
         'tokens' => $stmt->fetchAll(),
         'settings_error' => $error,
         'settings_saved' => false,
@@ -485,6 +487,7 @@ if (preg_match('#^/admin/user/(\d+)$#', $path, $m)) {
         'title' => 'Admin · ' . $target['email'],
         'target' => $target,
         'notes' => list_notes((int) $target['id'], 200),
+        'note_total' => count_notes((int) $target['id']),
         'tokens' => $stmt->fetchAll(),
     ]);
 }

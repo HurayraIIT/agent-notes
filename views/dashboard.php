@@ -7,7 +7,12 @@
 
 <section class="mb-10">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= count($notes) ?>)</span></h2>
+        <div>
+            <h2 class="text-lg font-semibold">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= $note_total ?>)</span></h2>
+            <?php if ($note_total > count($notes)): ?>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Showing the <?= count($notes) ?> most recently updated. The export includes all <?= $note_total ?>.</p>
+            <?php endif; ?>
+        </div>
         <?php if ($notes): ?>
         <form method="post" action="/notes/export" id="export" class="scroll-mt-24">
             <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
