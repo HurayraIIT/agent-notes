@@ -42,7 +42,8 @@ function shutdown_banner(string $maxWidth = 'max-w-4xl'): string
     }
     // Export needs a session: Members go straight to the button, everyone else signs in first.
     $href = current_user() ? '/dashboard#export' : '/login?next=/dashboard';
-    return '<aside aria-label="Service notice" class="no-print bg-amber-100 dark:bg-amber-500/15 border-b border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-100 text-sm">'
+    // print:hidden covers layout.php pages; note.php's own print CSS keys off no-print.
+    return '<aside aria-label="Service notice" class="no-print print:hidden bg-amber-100 dark:bg-amber-500/15 border-b border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-100 text-sm">'
         . '<div class="' . e($maxWidth) . ' mx-auto px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">'
         . '<span><span aria-hidden="true">⚠️</span> ' . e($notice) . '</span>'
         . '<a href="' . e($href) . '" class="font-semibold underline underline-offset-2 hover:no-underline rounded ' . focus_ring() . '">Export your notes →</a>'

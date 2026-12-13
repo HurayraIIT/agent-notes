@@ -67,7 +67,7 @@ RFC 8288 `Link` headers on `/` and `/docs` point at all of the above.
 
 ## Production Deployment
 
-1. **Server Requirements**: PHP >= 8.2 and MySQL/MariaDB.
+1. **Server Requirements**: PHP >= 8.2 with the `zip` extension (used by the dashboard's notes export) and MySQL/MariaDB.
 2. **Code & Dependencies**: Clone or upload the repository to your server. Run `composer install --no-dev --optimize-autoloader`.
 3. **Web Server Configuration**: Configure your web server (Nginx/Apache) to use the `public/` directory as the document root. The rest of the application files should remain outside the document root for security.
 4. **Database Setup**: Create a MySQL database and import the schema:
