@@ -6,7 +6,17 @@
 <?php endif; ?>
 
 <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-3">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= count($notes) ?>)</span></h2>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-semibold">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= count($notes) ?>)</span></h2>
+        <?php if ($notes): ?>
+        <form method="post" action="/notes/export" id="export" class="scroll-mt-24">
+            <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+            <button class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 text-sm font-medium <?= focus_ring() ?>">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export all notes (.zip)
+            </button>
+        </form>
+        <?php endif; ?>
+    </div>
     <?php if (!$notes): ?>
         <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
             No notes yet. Your agent publishes them — see the <a href="/docs" class="underline hover:text-slate-900 dark:hover:text-white">setup docs</a>.

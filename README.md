@@ -85,6 +85,8 @@ RFC 8288 `Link` headers on `/` and `/docs` point at all of the above.
 | `NOTE_MAX_BYTES` | 1048576 | Max note size (1 MB) |
 | `MAIL_PRIMARY_*` / `MAIL_FAILOVER_*` | — | Two full SMTP blocks: HOST, PORT, USERNAME, PASSWORD, ENCRYPTION, FROM_ADDRESS, FROM_NAME |
 | `MYSQLDUMP_PATH` | auto-detect | Full path to `mysqldump` for the admin DB export |
+| `SHUTDOWN_NOTICE` | false | Show a "being discontinued, export your notes" banner on every page and add it as a `notice` to every MCP response |
+| `SHUTDOWN_DATE` | — | Optional shutdown date for that notice, e.g. `2027-01-31` |
 
 ## Security model
 

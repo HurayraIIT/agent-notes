@@ -238,3 +238,4 @@ require __DIR__ . '/ratelimit.php';
 require __DIR__ . '/mcp.php';
 require __DIR__ . '/pdf.php';
 require __DIR__ . '/export.php';
+require __DIR__ . '/shutdown.php';

@@ -7,6 +7,12 @@
     <?php endif; ?>
 
     <form method="post" action="/register" class="space-y-4">
+        <!-- Honeypot: moved off-screen rather than display:none, which some bots skip. Hidden from screen
+             readers and the tab order, so only a bot fills it in — public/index.php drops those signups. -->
+        <div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+            <label for="website">Website (leave this empty)</label>
+            <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
+        </div>
         <div>
             <label class="block text-sm font-medium mb-1" for="username">Username</label>
             <input type="text" id="username" name="username" value="<?= e($old['username'] ?? '') ?>" required minlength="3" maxlength="50" pattern="[a-z0-9_-]{3,50}"
