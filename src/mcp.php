@@ -82,6 +82,11 @@ function mcp_result(mixed $id, array $result): never
 
 function mcp_tool_result(mixed $id, array $data, bool $isError = false): never
 {
+    // Every tool result (MCP and WebMCP) leads with the shutdown notice while it's on: the result is
+    // the one thing a client always puts in front of the model, unlike initialize's instructions.
+    if ($notice = shutdown_notice_for_agents()) {
+        $data = ['notice' => $notice] + $data;
+    }
     $result = [
         'content' => [['type' => 'text', 'text' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)]],
     ];
@@ -150,7 +155,7 @@ function mcp_handle(): never
                 'protocolVersion' => MCP_PROTOCOL_VERSION,
                 'capabilities' => ['tools' => (object) []],
                 'serverInfo' => ['name' => 'agent-notes', 'title' => env('APP_NAME', 'Agent Notes'), 'version' => '1.0.0'],
-                'instructions' => 'Agent Notes publishes markdown notes to clean, unlisted, shareable URLs. Use create_note to publish and get a URL you can hand to humans; update_note, get_note, list_notes, and delete_note manage the lifecycle. Notes are private-by-obscurity: anyone with the URL can read, nothing is listed or indexed.',
+                'instructions' => (($notice = shutdown_notice_for_agents()) ? $notice . "\n\n" : '') . 'Agent Notes publishes markdown notes to clean, unlisted, shareable URLs. Use create_note to publish and get a URL you can hand to humans; update_note, get_note, list_notes, and delete_note manage the lifecycle. Notes are private-by-obscurity: anyone with the URL can read, nothing is listed or indexed.',
             ]);
 
         case 'ping':

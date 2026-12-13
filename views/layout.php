@@ -96,6 +96,7 @@ $btn_h = 'h-9 inline-flex items-center justify-center';
 $toggle_cls = $btn_h . ' w-9 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 ' . focus_ring();
 ?>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col antialiased">
+<?= shutdown_banner($in_admin ? 'max-w-6xl' : 'max-w-4xl') ?>
 <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-30">
     <div class="<?= $in_admin ? 'max-w-6xl' : 'max-w-4xl' ?> mx-auto px-4 py-3 flex items-center gap-2">
         <a href="/" class="font-bold text-lg tracking-tight shrink-0 flex items-center gap-2 rounded <?= focus_ring() ?>"><?= brand_icon() ?> <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent"><?= e(env('APP_NAME', 'Agent Notes')) ?></span></a>
