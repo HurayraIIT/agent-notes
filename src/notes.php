@@ -112,6 +112,14 @@ function list_notes(int $userId, int $limit = 50, int $offset = 0): array
     return $stmt->fetchAll();
 }
 
+/** Every note the user owns — list_notes() pages, so its count() is not the total. */
+function count_notes(int $userId): int
+{
+    $stmt = db()->prepare('SELECT COUNT(*) FROM notes WHERE user_id = ?');
+    $stmt->execute([$userId]);
+    return (int) $stmt->fetchColumn();
+}
+
 function delete_note(int $userId, string $slug): bool
 {
     $stmt = db()->prepare('DELETE FROM notes WHERE slug = ? AND user_id = ?');

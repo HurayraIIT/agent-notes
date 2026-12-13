@@ -44,7 +44,10 @@
     </div>
 </div>
 
-<h2 class="text-lg font-semibold mb-3">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= count($notes) ?>)</span></h2>
+<h2 class="text-lg font-semibold <?= $note_total > count($notes) ? '' : 'mb-3' ?>">Notes <span class="text-slate-400 dark:text-slate-500 font-normal">(<?= $note_total ?>)</span></h2>
+<?php if ($note_total > count($notes)): ?>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Showing the <?= count($notes) ?> most recently updated.</p>
+<?php endif; ?>
 <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800">
     <?php foreach ($notes as $n): ?>
     <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 px-4 py-3">
